@@ -100,7 +100,7 @@ export function AppSidebar() {
              </SidebarMenuButton>
            </SidebarMenuItem>
           ))}
-          <div className="mt-auto group-data-[collapsible=icon]:hidden">
+          <div className="mt-auto group-data-[collapsible=icon]:p-2">
              <UserNav />
           </div>
         </SidebarMenu>
