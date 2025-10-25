@@ -1,5 +1,4 @@
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { UserNav } from '@/components/layout/user-nav';
 import { Button } from '../ui/button';
 import Link from 'next/link';
 import { Shield } from 'lucide-react';
@@ -15,7 +14,7 @@ export function Header() {
        </div>
 
       <div className="ml-auto hidden md:flex">
-        <UserNav />
+        {/* UserNav removed from here */}
       </div>
     </header>
   );

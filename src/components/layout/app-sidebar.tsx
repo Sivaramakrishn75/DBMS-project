@@ -15,14 +15,12 @@ import {
   Trophy,
   Newspaper,
   MessagesSquare,
-  Cog,
   Ticket,
   Hotel,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { UserNav } from './user-nav';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -34,10 +32,6 @@ const menuItems = [
   { href: '/tickets', label: 'Tickets', icon: Ticket },
   { href: '/hotels', label: 'Hotels', icon: Hotel },
 ];
-
-const adminItems = [
-    { href: '/admin', label: 'Admin Panel', icon: Cog },
-]
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -82,27 +76,6 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
-        </SidebarMenu>
-      </SidebarContent>
-      <SidebarContent className="p-2">
-        <SidebarMenu>
-          {adminItems.map((item) => (
-             <SidebarMenuItem key={item.href}>
-             <SidebarMenuButton
-               asChild
-               isActive={isActive(item.href)}
-               tooltip={item.label}
-             >
-               <Link href={item.href}>
-                 <item.icon />
-                 <span>{item.label}</span>
-               </Link>
-             </SidebarMenuButton>
-           </SidebarMenuItem>
-          ))}
-          <div className="mt-auto group-data-[collapsible=icon]:p-2">
-             <UserNav />
-          </div>
         </SidebarMenu>
       </SidebarContent>
     </Sidebar>
