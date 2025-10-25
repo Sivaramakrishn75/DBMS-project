@@ -15,8 +15,9 @@ import {
   Trophy,
   Newspaper,
   MessagesSquare,
-  Shield,
   Cog,
+  Ticket,
+  Hotel,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -30,6 +31,8 @@ const menuItems = [
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { href: '/news', label: 'News', icon: Newspaper },
   { href: '/community', label: 'Community', icon: MessagesSquare },
+  { href: '/tickets', label: 'Tickets', icon: Ticket },
+  { href: '/hotels', label: 'Hotels', icon: Hotel },
 ];
 
 const adminItems = [
@@ -40,7 +43,12 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    return pathname === href;
+    // Make dashboard only active on exact match
+    if (href === '/') {
+      return pathname === href;
+    }
+    // For other links, check if the path starts with the href
+    return pathname.startsWith(href);
   };
 
   return (
@@ -52,7 +60,7 @@ export function AppSidebar() {
             'group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center'
           )}
         >
-          <Shield className="h-8 w-8 min-w-8 text-primary" />
+          <Trophy className="h-8 w-8 min-w-8 text-primary" />
           <h1 className="font-bold text-xl font-headline group-data-[collapsible=icon]:hidden">
             Kabaddi Konnect
           </h1>

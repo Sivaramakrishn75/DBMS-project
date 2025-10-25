@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "A user of the application.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the user's profile picture."
+        }
+      },
+      "required": ["displayName", "email"]
+    },
+    "match": {
+        "title": "Match",
+        "description": "Details of a Kabaddi match.",
+        "type": "object",
+        "properties": {
+            "team1Id": {"type": "string"},
+            "team2Id": {"type": "string"},
+            "date": {"type": "string", "format": "date-time"},
+            "venue": {"type": "string"},
+            "status": {"type": "string", "enum": ["Upcoming", "Ongoing", "Completed"]},
+            "team1Score": {"type": "number"},
+            "team2Score": {"type": "number"}
+        }
+    },
+    "team": {
+        "title": "Team",
+        "description": "A Kabaddi team.",
+        "type": "object",
+        "properties": {
+            "name": {"type": "string"},
+            "logoUrl": {"type": "string", "format": "uri"},
+            "location": {"type": "string"},
+            "captain": {"type": "string"},
+            "coach": {"type": "string"}
+        }
+    },
+    "player": {
+        "title": "Player",
+        "description": "A Kabaddi player.",
+        "type": "object",
+        "properties": {
+            "name": {"type": "string"},
+            "imageUrl": {"type": "string", "format": "uri"},
+            "position": {"type": "string", "enum": ["Raider", "Defender", "All-Rounder"]},
+            "teamId": {"type": "string"}
+        }
+    },
+    "booking": {
+        "title": "Ticket Booking",
+        "description": "A ticket booking made by a user.",
+        "type": "object",
+        "properties": {
+            "userId": {"type": "string"},
+            "matchId": {"type": "string"},
+            "seatType": {"type": "string", "enum": ["Bronze", "Silver", "Gold", "VIP"]},
+            "quantity": {"type": "number"},
+            "totalAmount": {"type": "number"},
+            "bookingStatus": {"type": "string", "enum": ["Confirmed", "Pending", "Cancelled"]},
+            "timestamp": {"type": "string", "format": "date-time"}
+        }
+    },
+    "hotel": {
+        "title": "Hotel",
+        "description": "A hotel near a match venue.",
+        "type": "object",
+        "properties": {
+            "name": {"type": "string"},
+            "venue": {"type": "string"},
+            "rating": {"type": "number"},
+            "distanceFromVenue": {"type": "number"},
+            "pricePerNight": {"type": "number"}
+        }
+    },
+    "hotelBooking": {
+        "title": "Hotel Booking",
+        "description": "A hotel booking made by a user.",
+        "type": "object",
+        "properties": {
+            "userId": {"type": "string"},
+            "hotelId": {"type": "string"},
+            "matchId": {"type": "string"},
+            "checkIn": {"type": "string", "format": "date"},
+            "checkOut": {"type": "string", "format": "date"},
+            "guests": {"type": "number"},
+            "totalPrice": {"type": "number"},
+            "bookingStatus": {"type": "string", "enum": ["Confirmed", "Cancelled"]}
+        }
+    },
+    "news": {
+        "title": "News Article",
+        "description": "A news article about Kabaddi.",
+        "type": "object",
+        "properties": {
+            "title": {"type": "string"},
+            "content": {"type": "string"},
+            "author": {"type": "string"},
+            "date": {"type": "string", "format": "date"},
+            "imageUrl": {"type": "string", "format": "uri"},
+            "tags": {"type": "array", "items": {"type": "string"}}
+        }
+    },
+    "forumPost": {
+        "title": "Forum Post",
+        "description": "A post in the community forum.",
+        "type": "object",
+        "properties": {
+            "authorId": {"type": "string"},
+            "content": {"type": "string"},
+            "timestamp": {"type": "string", "format": "date-time"},
+            "likes": {"type": "array", "items": {"type": "string"}}
+        }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "Stores user profile information."
+    },
+    "/matches": {
+        "schema": { "$ref": "#/entities/match" },
+        "description": "Collection of all Kabaddi matches."
+    },
+    "/teams": {
+        "schema": { "$ref": "#/entities/team" },
+        "description": "Collection of all Kabaddi teams."
+    },
+    "/players": {
+        "schema": { "$ref": "#/entities/player" },
+        "description": "Collection of all Kabaddi players."
+    },
+    "/bookings": {
+        "schema": { "$ref": "#/entities/booking" },
+        "description": "User ticket purchases."
+    },
+    "/hotels": {
+        "schema": { "$ref": "#/entities/hotel" },
+        "description": "Hotels near venues."
+    },
+    "/hotelBookings": {
+        "schema": { "$ref": "#/entities/hotelBooking" },
+        "description": "User hotel reservations."
+    },
+    "/news": {
+        "schema": { "$ref": "#/entities/news" },
+        "description": "News articles."
+    },
+    "/forumPosts": {
+        "schema": { "$ref": "#/entities/forumPost" },
+        "description": "Community discussion posts."
+    }
+  }
+}
