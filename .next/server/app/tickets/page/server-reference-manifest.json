@@ -1,0 +1,16 @@
+{
+  "node": {
+    "605cc332d74249d39d09ed494ed9f2d3b87cd8e049": {
+      "workers": {
+        "app/tickets/page": {
+          "moduleId": "[project]/.next-internal/server/app/tickets/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/tickets/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/tickets/page": "action-browser"
+      }
+    }
+  },
+  "edge": {}
+}

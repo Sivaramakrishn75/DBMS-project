@@ -1,0 +1,16 @@
+{
+  "node": {
+    "6007d483cacffe7faa1eb3f9ca958290605ae7cf28": {
+      "workers": {
+        "app/community/page": {
+          "moduleId": "[project]/.next-internal/server/app/community/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/community/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/community/page": "action-browser"
+      }
+    }
+  },
+  "edge": {}
+}
